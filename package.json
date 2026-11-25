@@ -1,0 +1,39 @@
+{
+  "name": "@backgammondb/grebe",
+  "version": "1.0.0",
+  "description": "Grebe, a backgammon engine in WASM: checker play, cube decisions and resignations for Node and the browser",
+  "license": "MIT",
+  "author": "BackgammonDB contributors",
+  "homepage": "https://backgammondb.com/grebe",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chalkstreamdev/grebe.git"
+  },
+  "keywords": [
+    "backgammon",
+    "engine",
+    "wasm",
+    "xgid",
+    "neural-network"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./js/grebe.mjs",
+    "./node": "./js/node.mjs"
+  },
+  "files": [
+    "js/",
+    "dist/",
+    "data/puretd-prob5-512-512-256-256.bin",
+    "data/bearoff-os6-u16.bin",
+    "LICENSE",
+    "NOTICE.md",
+    "LICENSES/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

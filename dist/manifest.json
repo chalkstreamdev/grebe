@@ -1,0 +1,11 @@
+{
+  "engineVersion": "grebe-483a344b-d6bd25f1",
+  "files": {
+    "dist/bgdb-engine.mjs": "8705f217eba07ff135f43387851f7a36b650247024b74e40c25c57729677018d",
+    "dist/bgdb-engine.wasm": "483a344b3b9e531302929c3dfbcb02a5b2211111701c55472fcac200a37f60c7",
+    "data/puretd-prob5-512-512-256-256.bin": "d6bd25f1b021a36c9bcdb7b6a57759613e7279dae7a211ee93f9d9a4a8218889",
+    "data/bearoff-os6-u16.bin": "aa8f1cab62470831acc247c521c119bbbc1f71e782dbd517bd7d7c633c151101",
+    "LICENSES/hedgehog-MIT.txt": "9898527e69b86a8f1ab423024c2af3ba9f142ba73157b7ec7b4deb54f7a12108",
+    "LICENSES/puretd-MIT.txt": "26b57ef5384622abc95dc005338f68fea2c650e7b0685bc5a3f5ab7e6ed292d2"
+  }
+}

@@ -1,0 +1,6 @@
+[project]
+name = "grebe-tools"
+version = "1.0.0"
+description = "Rebuild Grebe's weights and bearoff table from PureTD (see the README)"
+requires-python = ">=3.11"
+dependencies = ["numpy==2.2.6", "torch==2.13.0"]

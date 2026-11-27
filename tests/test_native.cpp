@@ -85,6 +85,14 @@
  *
  * Every test runs under the default levers unless it names others, and
  * puts the defaults back. The default cube method is the full recursion.
+ *
+ * test_native --parity WEIGHTS REFERENCE runs four of these tests on another
+ * five-output network and nothing else: 0-ply parity, the SIMD forward pass
+ * against nn_eval.c, the zero-skipping lists, and seat symmetry. WEIGHTS is
+ * that network's export and REFERENCE its own parity file
+ * (tools/export_net.py --net, tools/parity_reference.py --net). The other
+ * tests compare against files recorded with the shipped network, so they
+ * hold for it only.
  */
 
 #include <algorithm>
@@ -1624,9 +1632,36 @@ static void test_part_past_filter (bgdb_engine* e, const std::vector<json>& rows
   CHECK(bad == 0, "part past the filter: %d mismatches", bad);
 }
 
+// --parity WEIGHTS REFERENCE: the tests that hold for any five-output
+// network, on that network's weights and its own parity file.
+static int parity_only (const char* weights_path, const char* rows_path) {
+  std::vector<uint8_t> weights = read_file(weights_path);
+  if (weights.empty()) { fprintf(stderr, "missing %s\n", weights_path); return 2; }
+  std::vector<json> rows = read_jsonl(rows_path);
+  if (rows.empty()) { fprintf(stderr, "missing %s\n", rows_path); return 2; }
+
+  bgdb_engine* e = bgdb_open(weights.data(), weights.size());
+  if (!e) { fprintf(stderr, "bgdb_open failed\n"); return 2; }
+
+  test_parity(e, rows);
+  test_simd_vs_scalar(e, rows);
+  test_sparse_exact(e, rows);
+  test_seat_symmetry(rows, weights);
+
+  bgdb_close(e);
+  printf(failures ? "%d FAILED\n" : "all passed\n", failures);
+  return failures ? 1 : 0;
+}
+
 int main (int argc, char** argv) {
   bool longer = false;
   for (int i = 1; i < argc; i++) if (!std::strcmp(argv[i], "--long")) longer = true;
+
+  for (int i = 1; i < argc; i++) {
+    if (std::strcmp(argv[i], "--parity")) continue;
+    if (i + 2 >= argc) { fprintf(stderr, "usage: test_native --parity WEIGHTS REFERENCE\n"); return 2; }
+    return parity_only(argv[i + 1], argv[i + 2]);
+  }
 
   std::vector<uint8_t> weights = read_file("build/puretd-prob5-512-512-256-256.bin");
   if (weights.empty()) { fprintf(stderr, "missing build/puretd-prob5-512-512-256-256.bin\n"); return 2; }

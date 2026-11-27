@@ -138,6 +138,10 @@ Parts of the source carry `#ifdef BGDB_LEAF_FOX` blocks. They belong to a resear
 
 `src/met_kazaross_xg2.h` is generated from the match equity table in `js/lib/config/met.js` by a tool that is not in this repo.
 
+## The dice of /play
+
+`play/dice.js` is the dice that BackgammonDB's [/play](https://backgammondb.com/play) rolls in a game against Grebe. It is copied from the app at each snapshot, so it is the code the site runs. Its header says where the dice come from, when they are drawn, and how a draw becomes a face. It is not part of the engine's API, and the npm package does not include it.
+
 ## Licenses
 
 Grebe is MIT (`LICENSE`). It builds on HedgeHog (MIT), PureTD (MIT), Highway (Apache-2.0 or BSD-3-Clause) and JSON for Modern C++ (MIT): `NOTICE.md` names the sources and the commits, and `LICENSES/` holds the texts. The data release (the head-to-head games, the luck files and the reports) is CC BY 4.0.
